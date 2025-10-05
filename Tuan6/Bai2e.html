@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bai2e_SlideShow</title>
+  <style>
+    body {
+      text-align: center;
+      background-color: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+
+    div {
+      margin-top: 40px;
+    }
+
+    img {
+      width: 400px;
+      height: 250px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    button {
+      margin: 10px;
+      padding: 8px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+    }
+
+    button:first-of-type {
+      background-color: #4caf50;
+    }
+
+    button:last-of-type {
+      background-color: #f44336;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    <img src="../image/b1.jpg" alt="Slide Show" id="slide" />
+    <br />
+    <button id="play">Play</button>
+    <button id="stop">Stop</button>
+  </div>
+
+  <script>
+    const images = [];
+    for (let i = 1; i <= 10; i++) {
+      images.push(`../img/b${i}.jpg`);
+    }
+
+    let timer = null;
+    const slide = document.getElementById("slide");
+    const playButton = document.getElementById("play");
+    const stopButton = document.getElementById("stop");
+
+    function changeImage() {
+      const randomIndex = Math.floor(Math.random() * images.length);
+      slide.src = images[randomIndex];
+    }
+
+    playButton.addEventListener("click", () => {
+      if (!timer) {
+        timer = setInterval(changeImage, 1000); // đổi ảnh mỗi 1 giây
+      }
+    });
+
+    stopButton.addEventListener("click", () => {
+      clearInterval(timer);
+      timer = null; // tránh lỗi chạy nhiều lần
+    });
+  </script>
+</body>
+
+</html>

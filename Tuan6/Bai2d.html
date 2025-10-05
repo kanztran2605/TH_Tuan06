@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bai2d_FormDinhDang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    #content {
+      width: 600px;
+      margin: 30px auto;
+      border: 2px solid #aaa;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+    }
+
+    th {
+      text-align: center;
+      font-size: 20px;
+      text-transform: uppercase;
+      font-weight: bold;
+      color: #4a4a4a;
+      padding-bottom: 10px;
+    }
+
+    td {
+      padding: 6px;
+    }
+
+    button {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:first-of-type {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    button:last-of-type {
+      background-color: #f44336;
+      color: white;
+      margin-left: 5px;
+    }
+
+    #text {
+      text-align: justify;
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    #hello {
+      font-weight: bold;
+      text-align: center;
+      color: #333;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="content">
+    <table>
+      <tr>
+        <th colspan="2">FORM ĐỊNH DẠNG</th>
+      </tr>
+      <tr>
+        <td>Họ và tên</td>
+        <td><input type="text" name="name" id="name" /></td>
+      </tr>
+      <tr>
+        <td>Chọn</td>
+        <td>
+          <input type="radio" name="type" id="bg" value="background" />
+          <label for="bg">Background</label>
+          <input type="radio" name="type" id="font" value="font" />
+          <label for="font">Font</label>
+        </td>
+      </tr>
+      <tr>
+        <td>Chọn màu</td>
+        <td>
+          <select id="color" name="color">
+            <option value="">Chọn màu ...</option>
+            <option value="red">Red</option>
+            <option value="green">Green</option>
+            <option value="blue">Blue</option>
+            <option value="yellow">Yellow</option>
+            <option value="black">Black</option>
+            <option value="white">White</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>
+          <button type="button" onclick="change()">Đổi màu</button>
+          <button type="button" onclick="resetColor()">Cancel</button>
+        </td>
+      </tr>
+    </table>
+
+    <div id="hello"></div>
+
+    <p id="text">
+      You can direct link the hyperlink with the file if you know the address,
+      but this is limited by the browser. For example, if a PDF reader is installed on
+      the client, the PDF will not be downloaded but shown instead. A good solution
+      would be to have a separate page for downloading files.
+    </p>
+  </div>
+
+  <script>
+    function change() {
+      const name = document.getElementById("name").value.trim();
+      const selectedType = document.querySelector('input[name="type"]:checked');
+      const selectedColor = document.getElementById("color").value;
+      const paragraph = document.getElementById("text");
+      const hello = document.getElementById("hello");
+
+      if (!name) {
+        alert("Vui lòng nhập họ tên!");
+        return;
+      }
+
+      if (!selectedType || !selectedColor) {
+        alert("Vui lòng chọn loại và màu!");
+        return;
+      }
+
+      hello.textContent = `Xin chào, ${name}!`;
+
+      if (selectedType.value === "background") {
+        paragraph.style.backgroundColor = selectedColor;
+      } else if (selectedType.value === "font") {
+        paragraph.style.color = selectedColor;
+      }
+    }
+
+    function resetColor() {
+      document.getElementById("name").value = "";
+      document.getElementById("hello").textContent = "";
+      document.getElementById("color").value = "";
+      document.getElementById("text").style.backgroundColor = "";
+      document.getElementById("text").style.color = "";
+      document.querySelectorAll('input[name="type"]').forEach(r => r.checked = false);
+    }
+  </script>
+</body>
+
+</html>

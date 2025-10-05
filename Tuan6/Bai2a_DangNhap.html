@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 2a - Đăng nhập</title>
+
+  <script>
+    function inputStudent() {
+      let HoTen = prompt("Nhập UserName:");
+      let MatKhau = prompt("Nhập PassWord:");
+
+      if (HoTen && MatKhau) {
+        document.getElementById("usernameCell").innerHTML = HoTen;
+        document.getElementById("passwordCell").innerHTML = MatKhau;
+      } else {
+        alert("Vui lòng không để trống!");
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #fce4ec, #f3e5f5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    table {
+      border-collapse: collapse;
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 360px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    table:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    th {
+      background-color: #f8bbd0;
+      color: #880e4f;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 12px 0;
+    }
+
+    td {
+      border-top: 1px solid #eee;
+      padding: 12px;
+      font-size: 17px;
+      color: #333;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fdf4f8;
+    }
+
+    button {
+      margin-top: 25px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      background-color: #c2185b;
+      transform: scale(1.05);
+    }
+
+    .footer {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #777;
+    }
+
+    .footer a {
+      color: #e91e63;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <table id="studentList">
+    <tr>
+      <th colspan="2">THÔNG TIN ĐĂNG NHẬP</th>
+    </tr>
+    <tr>
+      <td><strong>UserName</strong></td>
+      <td id="usernameCell"></td>
+    </tr>
+    <tr>
+      <td><strong>PassWord</strong></td>
+      <td id="passwordCell"></td>
+    </tr>
+  </table>
+
+  <button onclick="inputStudent()">🔑 Nhập thông tin</button>
+
+  <div class="footer">
+    Chưa có tài khoản? <a href="Bai2a_DangKy.html">Đăng ký ngay</a>
+  </div>
+
+</body>
+
+</html>

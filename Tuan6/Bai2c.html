@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bai2c_ChonCaPhe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    #coffeeForm {
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 250px;
+      background-color: #f8f8f8;
+      border-radius: 8px;
+    }
+
+    #coffeeForm h1 {
+      font-size: 18px;
+      font-weight: bold;
+      color: #4a4a4a;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    .highlight {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <form id="coffeeForm">
+    <h1>Chọn loại cà phê</h1>
+
+    <label><input type="checkbox" name="coffee" value="Trung Nguyên" /> Trung Nguyên</label>
+    <label><input type="checkbox" name="coffee" value="Mekong" /> Mekong</label>
+    <label><input type="checkbox" name="coffee" value="New Life" /> New Life</label>
+    <label><input type="checkbox" name="coffee" value="Ocean Blue" /> Ocean Blue</label>
+    <label><input type="checkbox" name="coffee" value="Blue Space" /> Blue Space</label>
+    <label><input type="checkbox" name="coffee" value="Windows" /> Windows</label>
+
+    <button type="button" onclick="showSelected()">Chọn</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function showSelected() {
+      const checkboxes = document.querySelectorAll('input[name="coffee"]:checked');
+      if (checkboxes.length === 0) {
+        document.getElementById("result").innerHTML = "⚠️ Bạn chưa chọn loại cà phê nào!";
+        return;
+      }
+
+      const selected = Array.from(checkboxes).map(
+        (checkbox) => `<span class="highlight">${checkbox.value}</span>`
+      );
+
+      document.getElementById("result").innerHTML =
+        "☕ Bạn đã chọn: " + selected.join(", ");
+    }
+  </script>
+</body>
+
+</html>
